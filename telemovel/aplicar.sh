@@ -81,3 +81,15 @@ s = s.replace(anchor, anchor + pref, 1)
 open(sf, 'w').write(s)
 print('Atualizador aplicado.')
 PY
+
+# Textos: "Jellyfin" -> "Home Cartoon" em todos os idiomas (endereços como jellyfin.org ficam iguais)
+python3 - "$RES" <<'PY'
+import sys, glob, re
+n = 0
+for f in glob.glob(sys.argv[1] + '/values*/strings*.xml'):
+    s = open(f, encoding='utf-8').read()
+    s2 = re.sub(r'(?<![\w./])Jellyfin(?!\w|\.\w)', 'Home Cartoon', s)
+    if s2 != s:
+        open(f, 'w', encoding='utf-8').write(s2); n += 1
+print(f'Textos alterados em {n} ficheiros.')
+PY
