@@ -75,6 +75,19 @@ fun SettingsMainScreen() {
 		}
 
 		item {
+			val hcContext = androidx.compose.ui.platform.LocalContext.current
+			ListButton(
+				leadingContent = { Icon(painterResource(R.drawable.ic_jellyfin), contentDescription = null) },
+				headingContent = { Text("Procurar atualizações") },
+				onClick = {
+					org.jellyfin.androidtv.homecartoon.HomeCartoonUpdater.findActivity(hcContext)?.let {
+						org.jellyfin.androidtv.homecartoon.HomeCartoonUpdater.check(it, org.jellyfin.androidtv.homecartoon.HOME_CARTOON_VERSION_URL, silent = false)
+					}
+				},
+			)
+		}
+
+		item {
 			ListButton(
 				leadingContent = { Icon(painterResource(R.drawable.ic_jellyfin), contentDescription = null) },
 				headingContent = { Text(stringResource(R.string.pref_about_title)) },

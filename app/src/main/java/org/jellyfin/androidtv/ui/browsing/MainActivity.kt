@@ -45,6 +45,7 @@ class MainActivity : FragmentActivity() {
 		applyTheme()
 
 		super.onCreate(savedInstanceState)
+		org.jellyfin.androidtv.homecartoon.HomeCartoonUpdater.checkOnStart(this, org.jellyfin.androidtv.homecartoon.HOME_CARTOON_VERSION_URL)
 
 		if (!validateAuthentication()) return
 
